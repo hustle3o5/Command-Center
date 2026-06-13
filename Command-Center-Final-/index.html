@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Command Center</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">CC</div>
+        <div>
+          <h1>Command Center</h1>
+          <p>Personal OS</p>
+        </div>
+      </div>
+
+      <nav class="nav-list nav-list-compact" aria-label="Main navigation">
+        <button class="nav-item active" data-section="dashboard" title="Mission Control" aria-label="Mission Control"><span>◎</span> Mission Control</button>
+        <button class="nav-item" data-section="appHub" title="App Launcher" aria-label="App Launcher"><span>▦</span> App Launcher</button>
+        <button class="nav-item" data-section="dailyLog" title="Daily Command Log" aria-label="Daily Command Log"><span>◈</span> Daily Command Log</button>
+        <button class="nav-item" data-section="settings" title="Settings / Backup" aria-label="Settings / Backup"><span>⚙</span> Settings / Backup</button>
+        <details class="nav-drawer" open>
+          <summary>All Modules</summary>
+          <button class="nav-item nav-subitem" data-section="quickCapture" title="Quick Capture" aria-label="Quick Capture"><span>▤</span> Quick Capture</button>
+          <button class="nav-item nav-subitem" data-section="projects" title="Mission Control / Projects" aria-label="Mission Control / Projects"><span>◎</span> Projects</button>
+          <button class="nav-item nav-subitem" data-section="actions" title="Next Actions" aria-label="Next Actions"><span>☑</span> Next Actions</button>
+          <button class="nav-item nav-subitem" data-section="dailyLog" title="Daily Log / Learning Log" aria-label="Daily Log / Learning Log"><span>◈</span> Daily Log / Learning</button>
+          <button class="nav-item nav-subitem" data-section="archiveLibrary" title="Library" aria-label="Library"><span>▥</span> Library</button>
+          <button class="nav-item nav-subitem" data-section="scheduler" title="Scheduler / Calendar" aria-label="Scheduler / Calendar"><span>□</span> Scheduler</button>
+          <button class="nav-item nav-subitem" data-section="moneyTracker" title="Money Tracker" aria-label="Money Tracker"><span>$</span> Money Tracker</button>
+          <button class="nav-item nav-subitem" data-section="links" title="GitHub Research Tracker" aria-label="GitHub Research Tracker"><span>◉</span> GitHub Research Tracker</button>
+          <button class="nav-item nav-subitem" data-section="ideas" title="Automation Ideas" aria-label="Automation Ideas"><span>ϟ</span> Automation Ideas</button>
+          <button class="nav-item nav-subitem" data-section="library" title="Prompt Library" aria-label="Prompt Library"><span>▰</span> Prompt Library</button>
+        </details>
+      </nav>
+
+      <div class="sidebar-quick-actions" aria-label="Quick actions">
+        <button type="button" id="sidebarPasteNoteBtn" data-sidebar-paste-note="true"><span>▤</span> Capture</button>
+        <button type="button" data-go-section="settings"><span>⇣</span> Backup</button>
+      </div>
+
+      <footer class="app-version">Command Center</footer>
+    </aside>
+
+    <main class="main-content">
+      <section class="site-hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="demo-pill">Command Center</p>
+          <h2 id="heroTitle">Command Center</h2>
+          <p class="hero-subtitle">A personal operating system for organizing ideas, projects, learning notes, workflows, and next actions.</p>
+          <p class="hero-description">This public demo is a sample-data template that shows one way to organize your day, active projects, creative ideas, saved knowledge, and parked ideas in one simple dashboard.</p>
+          <div class="hero-actions">
+            <a class="primary-btn hero-action" href="#dashboard" id="viewDemoDashboardLink">View Demo Dashboard</a>
+            <a class="secondary-btn hero-action" href="#how-it-works">How It Works</a>
+          </div>
+        </div>
+        <div class="hero-preview" aria-label="Demo dashboard preview">
+          <div class="preview-bar">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="preview-stack">
+            <div>
+              <strong>Today</strong>
+              <p>Organize one idea and complete one small task.</p>
+            </div>
+            <div>
+              <strong>Build</strong>
+              <p>Portfolio Website · Create a simple layout.</p>
+            </div>
+            <div>
+              <strong>Library</strong>
+              <p>MVP means the smallest useful version.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="website-section why-section" aria-labelledby="whyTitle">
+        <div class="section-heading site-section-heading">
+          <div>
+            <p class="eyebrow">Why this exists</p>
+            <h2 id="whyTitle">One place to return to your work</h2>
+          </div>
+          <p>People collect ideas, tasks, AI prompts, projects, and learning notes in too many places. This template shows one way to organize them into a simple command center.</p>
+        </div>
+      </section>
+
+      <section class="website-section" id="how-it-works" aria-labelledby="howItWorksTitle">
+        <div class="section-heading site-section-heading">
+          <div>
+            <p class="eyebrow">How it works</p>
+            <h2 id="howItWorksTitle">Five focused places for your work</h2>
+          </div>
+          <p>This demo keeps the structure simple so the dashboard is easy to understand and easy to replace with your own system.</p>
+        </div>
+        <div class="website-card-grid five-tab-grid">
+          <article class="website-card">
+            <span>Today</span>
+            <h3>Current focus</h3>
+            <p>Current focus, mission, and next action.</p>
+          </article>
+          <article class="website-card">
+            <span>Build</span>
+            <h3>Implementation</h3>
+            <p>Projects, prompts, Codex tasks, and implementation plans.</p>
+          </article>
+          <article class="website-card">
+            <span>Create</span>
+            <h3>Creative pipeline</h3>
+            <p>Content ideas, videos, website posts, and creative workflows.</p>
+          </article>
+          <article class="website-card">
+            <span>Library</span>
+            <h3>Saved knowledge</h3>
+            <p>Lessons, notes, research, and reusable knowledge.</p>
+          </article>
+          <article class="website-card">
+            <span>Later</span>
+            <h3>Parked ideas</h3>
+            <p>Parked ideas, paused projects, and non-urgent reminders.</p>
+          </article>
+        </div>
+      </section>
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Command Center</p>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+        <div class="topbar-tools">
+          <button id="globalPasteNoteBtn" class="secondary-btn topbar-action" type="button">+ Quick Capture</button>
+          <label class="search-wrap">
+            <span>Search</span>
+            <input id="searchInput" type="search" placeholder="Filter entries...">
+          </label>
+          <label class="search-wrap tag-filter-wrap">
+            <span>Tag Filter</span>
+            <select id="tagFilter">
+              <option value="">All tags</option>
+            </select>
+          </label>
+          <label class="search-wrap section-control" id="sortControlWrap">
+            <span>Sort</span>
+            <select id="sortSelect"></select>
+          </label>
+          <label class="search-wrap section-control" id="statusControlWrap">
+            <span>Status</span>
+            <select id="statusFilter"></select>
+          </label>
+          <label class="search-wrap section-control" id="priorityControlWrap">
+            <span>Priority</span>
+            <select id="priorityFilter"></select>
+          </label>
+          <label class="search-wrap section-control" id="typeControlWrap">
+            <span id="typeFilterLabel">Type</span>
+            <select id="typeFilter"></select>
+          </label>
+        </div>
+      </header>
+
+      <div class="top-search-results hidden" id="topSearchResults" aria-live="polite"></div>
+
+      <section class="panel page active ai-v2-dashboard" id="dashboard">
+        <div class="ai-v2-grid">
+          <aside class="ai-v2-left-stack">
+            <article class="v2-card mission-card">
+              <div class="v2-card-title"><span>◎</span><strong>Current Mission</strong></div>
+              <p class="mission-copy">Build my private operating system one useful feature at a time.</p>
+              <div class="metric-line"><span>Mission Status</span><strong>78%</strong></div>
+              <div class="v2-progress"><i style="width:78%"></i></div>
+              <div class="mission-meta"><span>Focus Area</span><strong>Command Center App</strong></div>
+              <div class="mission-meta"><span>Started</span><strong>May 27, 2025</strong></div>
+              <div class="mission-meta"><span>Mission Streak</span><strong>🔥 27 days</strong></div>
+            </article>
+
+            <article class="v2-card glance-card">
+              <div class="v2-card-title"><span>▣</span><strong>Today at a Glance</strong></div>
+              <div class="glance-row"><span>☑</span><strong>12</strong><em>Tasks</em></div>
+              <div class="glance-row"><span>▧</span><strong>4</strong><em>Active Features</em></div>
+              <div class="glance-row"><span>⚗</span><strong>2</strong><em>Tests</em></div>
+              <div class="glance-row"><span>☷</span><strong>1</strong><em>Review Session</em></div>
+            </article>
+
+            <article class="v2-card command-status-card" id="commandCenterStatusCard"></article>
+
+            <article class="v2-card financial-snapshot-card" id="dashboardFinancialSnapshot"></article>
+
+            <article class="v2-card quick-card">
+              <div class="v2-card-title"><span>⊕</span><strong>Quick Actions</strong></div>
+              <button data-go-section="dailyLog" type="button">+ Add Note</button>
+              <button data-go-section="quickCapture" type="button">+ Capture Anything</button>
+              <button data-go-section="library" type="button">+ Add Prompt</button>
+              <button data-go-section="scheduler" type="button">+ Schedule Work</button>
+              <button data-go-section="dailyLog" type="button">◎ Save Lesson</button>
+              <button data-go-section="projects" type="button">↪ Come Back Later</button>
+            </article>
+
+            <article class="v2-card resume-card">
+              <div class="v2-card-title"><span>▱</span><strong>Resume Work</strong></div>
+              <p>Last working on:<br><strong>Dashboard redesign / command center layout</strong></p>
+              <button data-go-section="projects" type="button">Open Projects <span>▶</span></button>
+            </article>
+          </aside>
+
+          <section class="ai-v2-main">
+            <article class="v2-panel nav-panel" id="dashboardCommandNavigation"></article>
+
+            <div class="v2-mid-panels">
+              <article class="v2-panel list-panel">
+                <div class="v2-panel-head"><h3>Reminders</h3><button data-add-widget-item="reminders" type="button">Add</button></div>
+                <ul class="v2-list" id="dashboardRemindersList"></ul>
+              </article>
+
+              <article class="v2-panel list-panel">
+                <div class="v2-panel-head"><h3>Next Actions</h3><span>•••</span></div>
+                <ul class="v2-check-list" id="dashboardNextActionsList"></ul>
+                <button class="v2-link" data-go-section="actions" type="button">+ Add Next Action</button>
+              </article>
+
+              <article class="v2-panel active-queue-panel">
+                <div class="v2-panel-head"><h3>Active Queue</h3><button data-go-section="actions" type="button">Open Queue</button></div>
+                <ul class="v2-list compact" id="dashboardActiveQueueList"></ul>
+                <button class="v2-link" data-go-section="actions" type="button">Review Build Queue</button>
+              </article>
+
+              <article class="v2-panel active-projects-panel">
+                <div class="v2-panel-head"><h3>Active Projects</h3><button data-go-section="projects" type="button">Open Projects</button></div>
+                <ul class="v2-list compact dashboard-brief-list" id="dashboardActiveProjectsList"></ul>
+              </article>
+
+              <article class="v2-panel recent-knowledge-panel">
+                <div class="v2-panel-head"><h3>Recent Notes & Learning</h3><button data-go-section="dailyLog" type="button">Open Learning</button></div>
+                <ul class="v2-list compact dashboard-brief-list" id="dashboardRecentKnowledgeList"></ul>
+              </article>
+            </div>
+          </section>
+
+          <aside class="ai-v2-right-stack">
+            <article class="v2-card week-card">
+              <div class="v2-card-title"><span>▣</span><strong>This Week Focus</strong></div>
+              <div class="week-days"><span>M<br>26</span><span>T<br>27</span><span>W<br>28</span><span class="active">T<br>29</span><span>F<br>30</span><span>S<br>31</span><span>S<br>1</span></div>
+              <ul class="v2-list compact" id="dashboardWeekFocusList"></ul>
+              <div class="week-foot"><span id="dashboardWeekFocusCount">0 items</span><button data-add-widget-item="weekFocus" type="button">Add</button></div>
+            </article>
+          </aside>
+        </div>
+
+        <div class="dashboard-compat-hooks" aria-hidden="true">
+          <strong id="projectCount">0</strong><strong id="actionCount">0</strong><strong id="libraryCount">0</strong>
+          <article id="backupReminder" class="hidden"></article>
+          <article id="currentMissionPanel"></article><article id="todayAtGlance"></article><article id="dailyCommandBriefing"></article><article id="priorityTasksPanel"></article><article id="projectMomentum"></article><article id="recentActivity"></article>
+          <textarea id="focusInput"></textarea>
+          <div class="focus-tabs"><button class="focus-tab active" data-focus-view="today" type="button" role="tab" aria-selected="true">Today</button><button class="focus-tab" data-focus-view="build" type="button" role="tab" aria-selected="false">Build</button><button class="focus-tab" data-focus-view="create" type="button" role="tab" aria-selected="false">Create</button><button class="focus-tab" data-focus-view="library" type="button" role="tab" aria-selected="false">Library</button><button class="focus-tab" data-focus-view="later" type="button" role="tab" aria-selected="false">Later</button></div>
+          <div class="focus-view active" id="focusView-today" data-focus-panel="today" role="tabpanel"></div>
+          <div class="focus-view" id="focusView-build" data-focus-panel="build" role="tabpanel"><div id="buildFocusPanel"></div></div>
+          <div class="focus-view" id="focusView-create" data-focus-panel="create" role="tabpanel"><div id="createFocusPanel"></div></div>
+          <div class="focus-view" id="focusView-library" data-focus-panel="library" role="tabpanel"><div id="globalSearchResults" class="hidden"></div><input id="globalSearchInput"><div id="libraryFocusPanel"></div><strong id="dailyNotesList"></strong></div>
+          <div class="focus-view" id="focusView-later" data-focus-panel="later" role="tabpanel"><div id="laterFocusPanel"></div></div>
+        </div>
+      </section>
+
+      <section class="panel page app-hub-page" id="appHub">
+        <div class="workspace-v2-hero app-hub-hero">
+          <div class="page-command-icon">▦</div>
+          <div>
+            <p class="eyebrow">App Launcher</p>
+            <h2>All Modules</h2>
+            <p>The central app drawer for the Command Center. Search, scan status, open a module, or customize the launcher without touching saved data.</p>
+          </div>
+          <div class="workspace-v2-stats">
+            <span><strong id="launcherTotalModules">0</strong>Total Modules</span>
+            <span><strong id="launcherActiveModules">0</strong>Active / Live</span>
+            <span><strong id="launcherCustomModules">0</strong>Custom Modules</span>
+          </div>
+        </div>
+        <div class="app-launcher-controls">
+          <label>
+            Search modules
+            <input id="appLauncherSearch" type="search" placeholder="Find prompts, projects, capture, resources...">
+          </label>
+          <label>
+            Category
+            <select id="appLauncherCategory">
+              <option value="">All categories</option>
+            </select>
+          </label>
+          <button class="secondary-btn" id="appLauncherResetFilters" type="button">Reset</button>
+        </div>
+        <div class="workspace-v2-intelligence app-hub-intelligence">
+          <article class="workspace-insight-card">
+            <div class="workspace-insight-head"><i>◎</i><span>Primary</span></div>
+            <strong>Return to the active mission first</strong>
+            <p>Mission Control is the command overview for current focus, next actions, active projects, and resume work.</p>
+            <button class="workspace-insight-action" data-go-section="dashboard" type="button">Open Mission</button>
+          </article>
+          <article class="workspace-insight-card">
+            <div class="workspace-insight-head"><i>◎</i><span>Build</span></div>
+            <strong>Run build work through Projects</strong>
+            <p>Use Projects, Prompt Library, and Next Actions as the core implementation loop.</p>
+            <button class="workspace-insight-action" data-go-section="projects" type="button">Open Projects</button>
+          </article>
+          <article class="workspace-insight-card pink">
+            <div class="workspace-insight-head"><i>◉</i><span>Research</span></div>
+            <strong>Keep research easy to reuse</strong>
+            <p>GitHub Research Tracker holds repos, tools, references, and implementation notes.</p>
+            <button class="workspace-insight-action" data-go-section="links" type="button">Open Research</button>
+          </article>
+          <article class="workspace-insight-card amber">
+            <div class="workspace-insight-head"><i>ϟ</i><span>Systems</span></div>
+            <strong>Capture systems before building them</strong>
+            <p>Automation Ideas and Research Tracker hold workflow concepts until they are ready to validate.</p>
+            <button class="workspace-insight-action" data-go-section="ideas" type="button">Open Lab</button>
+          </article>
+        </div>
+        <div class="app-launcher-grid" id="appLauncherGrid"></div>
+      </section>
+      <section class="panel page" id="quickCapture"></section>
+      <section class="panel page" id="dailyLog"></section>
+      <section class="panel page" id="projects"></section>
+      <section class="panel page" id="ideas"></section>
+      <section class="panel page" id="links"></section>
+      <section class="panel page" id="moneyTracker"></section>
+      <section class="panel page" id="scheduler"></section>
+      <section class="panel page" id="actions"></section>
+      <section class="panel page" id="library"></section>
+      <section class="panel page" id="archiveLibrary"></section>
+      <section class="panel page" id="settings">
+        <div class="settings-grid">
+          <article class="settings-card">
+            <div>
+              <p class="eyebrow">Backup</p>
+              <h3>Export / Download JSON Backup</h3>
+            </div>
+            <p>Download a JSON backup of the data saved in this browser.</p>
+            <p id="lastBackupText">Backup status loads when the app starts.</p>
+            <p id="backupSummaryText">Backup summary loads when the app starts.</p>
+            <div class="backup-actions">
+              <button class="primary-btn" id="exportBackupBtn" type="button">Export Backup</button>
+            </div>
+          </article>
+
+          <article class="settings-card">
+            <div>
+              <p class="eyebrow">Restore</p>
+              <h3>Import / Restore JSON Backup</h3>
+            </div>
+            <p>Choose a previously exported Command Center JSON backup.</p>
+            <p id="importBackupStatus">No import running.</p>
+            <input class="file-input" id="importBackupInput" type="file" accept="application/json,.json">
+          </article>
+        </div>
+      </section>
+
+      <section class="website-section" aria-labelledby="useCaseTitle">
+        <div class="section-heading site-section-heading">
+          <div>
+            <p class="eyebrow">Who it is for</p>
+            <h2 id="useCaseTitle">A simple dashboard for focused solo work</h2>
+          </div>
+        </div>
+        <div class="website-card-grid audience-grid">
+          <article class="website-card">
+            <h3>AI learners</h3>
+            <p>Track prompts, tools, lessons, and repeatable workflows as you learn.</p>
+          </article>
+          <article class="website-card">
+            <h3>App builders</h3>
+            <p>Organize app or website projects, implementation plans, and next actions.</p>
+          </article>
+          <article class="website-card">
+            <h3>Content creators</h3>
+            <p>Collect content ideas, guide outlines, video concepts, and creative workflows.</p>
+          </article>
+          <article class="website-card">
+            <h3>Students</h3>
+            <p>Save learning notes, useful resources, research items, and study reminders.</p>
+          </article>
+          <article class="website-card">
+            <h3>Solo founders / side project builders</h3>
+            <p>Keep product ideas, experiments, and small build tasks easy to resume.</p>
+          </article>
+          <article class="website-card">
+            <h3>Personal dashboard users</h3>
+            <p>Use it as a simple personal operating system for work you want to resume later.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="website-section" aria-labelledby="examplesTitle">
+        <div class="section-heading site-section-heading">
+          <div>
+            <p class="eyebrow">Use cases</p>
+            <h2 id="examplesTitle">Public-safe examples</h2>
+          </div>
+        </div>
+        <div class="website-card-grid use-case-grid">
+          <article class="website-card">
+            <h3>Plan your day</h3>
+            <p>Choose a current mission and one useful next action.</p>
+          </article>
+          <article class="website-card">
+            <h3>Track project progress</h3>
+            <p>Save status, notes, blockers, and the next implementation step.</p>
+          </article>
+          <article class="website-card">
+            <h3>Save useful AI prompts</h3>
+            <p>Keep reusable prompts and AI workflow notes in the Library.</p>
+          </article>
+          <article class="website-card">
+            <h3>Turn lessons into content ideas</h3>
+            <p>Move useful learning notes into guides, posts, videos, or outlines.</p>
+          </article>
+          <article class="website-card">
+            <h3>Park ideas for later</h3>
+            <p>Keep non-urgent ideas without cluttering the Today dashboard.</p>
+          </article>
+          <article class="website-card">
+            <h3>Organize research notes</h3>
+            <p>Save useful resources and references so they are easy to find again.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="privacy-note" aria-label="Sample data note">
+        <p><strong>Privacy / sample data note:</strong> This public version is intentionally filled with fake sample content. The system is designed so users can replace the demo data with their own private notes.</p>
+      </section>
+
+      <footer class="site-footer">
+        <strong>Command Center</strong>
+        <span>This demo uses sample data only. Replace it with your own notes, projects, and workflows.</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="libraryDetailModal" aria-hidden="true">
+    <section class="modal-panel library-detail-modal" role="dialog" aria-modal="true" aria-labelledby="libraryDetailTitle">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow" id="libraryDetailEyebrow">Library</p>
+          <h3 id="libraryDetailTitle">Saved Note</h3>
+        </div>
+        <button id="closeLibraryDetailBtn" class="icon-close-btn" type="button" aria-label="Close library note">×</button>
+      </div>
+      <div class="library-detail-body" id="libraryDetailBody"></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="quickCaptureModal" aria-hidden="true">
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="quickCaptureTitle">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Command Capture</p>
+          <h3 id="quickCaptureTitle">Quick Capture</h3>
+        </div>
+        <button id="closeQuickCaptureBtn" class="icon-close-btn" type="button" aria-label="Close quick capture">×</button>
+      </div>
+
+      <form class="quick-capture-form" id="quickCaptureForm">
+        <label>
+          Capture Type
+          <select name="captureIntent" id="quickCaptureIntent" required>
+            <option value="note">Note / Lesson</option>
+            <option value="task">Task</option>
+            <option value="prompt">Prompt</option>
+            <option value="project">Project Update</option>
+            <option value="research">Research Link</option>
+            <option value="reminder">Reminder</option>
+          </select>
+        </label>
+        <label>
+          Title
+          <input name="title" type="text" placeholder="Short title" required>
+        </label>
+        <label class="full-width">
+          Main Note / Details
+          <textarea name="details" rows="6" placeholder="Paste or write the idea, task, prompt, lesson, link, update, or context..."></textarea>
+        </label>
+        <fieldset class="capture-destinations full-width">
+          <legend>Destinations</legend>
+          <label><input type="checkbox" name="destinations" value="dailyNote"> Daily Notes / Daily Learning</label>
+          <label><input type="checkbox" name="destinations" value="archiveLibrary"> Library</label>
+          <label><input type="checkbox" name="destinations" value="library"> Prompt Library</label>
+          <label><input type="checkbox" name="destinations" value="actions"> Next Actions</label>
+          <label><input type="checkbox" name="destinations" value="projects"> Projects</label>
+          <label><input type="checkbox" name="destinations" value="moneyTracker"> Money Tracker</label>
+          <label><input type="checkbox" name="destinations" value="links"> GitHub Research Tracker</label>
+          <label><input type="checkbox" name="destinations" value="ideas"> Automation Ideas</label>
+          <label><input type="checkbox" name="destinations" value="scheduler"> Scheduler / Calendar</label>
+          <label><input type="checkbox" name="destinations" value="reminders"> Dashboard Reminders</label>
+        </fieldset>
+        <label>
+          Priority
+          <select name="priority">
+            <option>Medium</option>
+            <option>High</option>
+            <option>Low</option>
+          </select>
+        </label>
+        <label>
+          Due Date
+          <input name="dueDate" type="date">
+        </label>
+        <label>
+          Related Project
+          <select name="relatedProject">
+            <option value="">None</option>
+            <option>Personal AI Command Center</option>
+            <option>AI Made Easy</option>
+            <option>NFC / Local Digital Solutions</option>
+            <option>AI Research Log</option>
+            <option>Arc Raiders</option>
+            <option>Future Ideas / Experiments</option>
+          </select>
+        </label>
+        <label>
+          Note Type
+          <select name="noteType">
+            <option>Project Note</option>
+            <option>Build Log</option>
+            <option>Bug / Fix</option>
+            <option>Next Action</option>
+            <option>Idea</option>
+            <option>Research</option>
+            <option>Decision</option>
+            <option>Reminder</option>
+          </select>
+        </label>
+        <label>
+          Tags
+          <input name="tags" type="text" placeholder="Tags: ChatGPT, Codex, Important">
+        </label>
+        <div class="structured-preview full-width hidden" id="quickCapturePreview"></div>
+        <section class="recent-captures full-width" aria-labelledby="recentCapturesTitle">
+          <div class="recent-captures-head">
+            <strong id="recentCapturesTitle">Recent Captures</strong>
+            <span id="recentCapturesCount">0 saved</span>
+          </div>
+          <div class="recent-capture-list" id="recentCapturesList"></div>
+        </section>
+        <div class="modal-actions full-width">
+          <button class="cancel-edit-btn" id="cancelQuickCaptureBtn" type="button">Cancel</button>
+          <button class="secondary-btn" id="previewQuickCaptureBtn" type="button">Preview Routes</button>
+          <button class="primary-btn" type="submit">Save Capture</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="structuredNoteModal" aria-hidden="true">
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="structuredNoteTitle">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Quick Capture</p>
+          <h3 id="structuredNoteTitle">Structured Capture</h3>
+        </div>
+        <button id="closeStructuredNoteBtn" class="icon-close-btn" type="button" aria-label="Close structured note">×</button>
+      </div>
+
+      <form class="quick-capture-form" id="structuredNoteForm">
+        <label class="full-width">
+          Paste note here
+          <textarea name="structuredText" rows="10" placeholder="Title:&#10;Category:&#10;Tags:&#10;Main Idea:&#10;Why It Matters:"></textarea>
+        </label>
+        <label>
+          Destination
+          <select name="destination" id="structuredNoteDestination">
+            <option value="projects">Projects</option>
+            <option value="library">Prompt Library</option>
+            <option value="archiveLibrary">Library</option>
+            <option value="ideas">Automation Ideas</option>
+            <option value="dailyLog">Daily Notes / Learning Log</option>
+            <option value="actions">Next Actions</option>
+            <option value="links">GitHub Research Tracker</option>
+          </select>
+        </label>
+        <div class="structured-preview full-width hidden" id="structuredNotePreview"></div>
+        <div class="modal-actions full-width">
+          <button class="cancel-edit-btn" id="cancelStructuredNoteBtn" type="button">Cancel</button>
+          <button class="secondary-btn" id="previewStructuredNoteBtn" type="button">Auto-Detect Destination</button>
+          <button class="primary-btn" type="submit">Save Note</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="noteTemplateWelcomeModal" aria-hidden="true">
+    <section class="modal-panel note-template-modal" role="dialog" aria-modal="true" aria-labelledby="noteTemplateWelcomeTitle">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Note Guide</p>
+          <h3 id="noteTemplateWelcomeTitle">Welcome to Command Center</h3>
+        </div>
+        <button id="closeNoteTemplateWelcomeBtn" class="icon-close-btn" type="button" aria-label="Close note template guide">×</button>
+      </div>
+
+      <div class="note-template-body">
+        <p>Notes power most of the app.</p>
+        <p>Projects, Library, Learning Log, Recent Activity, and search work best when notes follow a simple structure.</p>
+        <div class="note-template-format" aria-label="Recommended note template">
+          <span>Title:</span>
+          <span>Summary:</span>
+          <span>Details:</span>
+          <span>Next Step:</span>
+          <span>Related Project:</span>
+        </div>
+        <p>You do not have to be perfect. The structure simply helps Command Center organize and surface your information better.</p>
+
+        <article class="note-template-example-card">
+          <p class="eyebrow">Example</p>
+          <dl>
+            <dt>Title:</dt><dd>Dashboard Cleanup</dd>
+            <dt>Summary:</dt><dd>Removed duplicate widgets from the Projects page.</dd>
+            <dt>Details:</dt><dd>Simplified Recent Activity and fixed note overflow.</dd>
+            <dt>Next Step:</dt><dd>Review mobile layout.</dd>
+            <dt>Related Project:</dt><dd>Personal AI Command Center</dd>
+          </dl>
+        </article>
+
+        <div class="note-template-examples hidden" id="noteTemplateExamples">
+          <article>
+            <strong>Project Note</strong>
+            <p><b>Summary:</b> Captured a project update. <b>Next Step:</b> Open the project workspace and add the next action.</p>
+          </article>
+          <article>
+            <strong>Build Log</strong>
+            <p><b>Summary:</b> Shipped a small fix. <b>Details:</b> Include what changed and what still needs testing.</p>
+          </article>
+          <article>
+            <strong>Decision / Next Action</strong>
+            <p><b>Summary:</b> Chose a direction. <b>Next Step:</b> Save the follow-up task in Next Actions.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="modal-actions note-template-actions">
+        <button class="secondary-btn" id="viewNoteTemplateExamplesBtn" type="button">View Examples</button>
+        <button class="cancel-edit-btn" id="hideNoteTemplateWelcomeBtn" type="button">Don’t Show Again</button>
+        <button class="primary-btn" id="gotNoteTemplateWelcomeBtn" type="button">Got It</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast hidden" id="appToast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
